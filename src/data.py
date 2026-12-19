@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import shutil
+import subprocess
 import urllib.request
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -63,8 +65,11 @@ def download_subject_csv(sbj_id: int, data_dir: Path = DATA_DIR) -> Path:
     if dst.exists() and dst.stat().st_size > 100_000:
         return dst
     url = f"{BASE_URL}/sbj_{sbj_id}.csv"
-    print(f"[download] Fetching {url} -> {dst.name} ...")
-    urllib.request.urlretrieve(url, dst)
+    print(f"[download] Fetching {url} -> {dst.name} ...", flush=True)
+    if shutil.which("curl"):
+        subprocess.run(["curl", "-fSL", "--retry", "3", "-o", str(dst), url], check=True)
+    else:
+        urllib.request.urlretrieve(url, dst)
     return dst
 
 
