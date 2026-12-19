@@ -1,0 +1,489 @@
+{
+  "analysis_type": "exploratory_post_hoc_ablation_and_host_cpu_latency",
+  "host_environment": {
+    "os": "Darwin 27.0.0",
+    "machine": "arm64",
+    "cpu": "Apple M1",
+    "python": "3.13.5",
+    "torch": "2.12.0",
+    "num_cpu_threads": 1,
+    "scope_note": "Host single-thread CPU proxy benchmark; absolute ms values do not transfer to microcontroller smartwatches (e.g., Bangle.js Cortex-M4), while parameter footprint, analytical MACs, and 1-pass vs. 11-pass relative multipliers are hardware-independent."
+  },
+  "hardware_independent_footprint": {
+    "parameters": 45523,
+    "weights_fp32_kb": 177.8,
+    "weights_int8_theoretical_kb": 44.5,
+    "macs_1pass": 1380416,
+    "macs_11pass_mc10": 15184576,
+    "macs_breakdown_1pass": {
+      "conv1": 48000,
+      "conv2": 512000,
+      "lstm": 819200,
+      "linear_head": 1216
+    }
+  },
+  "single_window_cpu_latency": {
+    "fixed_50hz": {
+      "median_ms": 0.608,
+      "p95_ms": 0.826,
+      "mean_ms": 0.633,
+      "stage_median_ms": {
+        "preprocess": 0.011,
+        "infer_1pass": 0.591,
+        "mc_dropout_10x": 0.0,
+        "controller_logic": 0.0037
+      },
+      "python_peak_alloc_kb": 77.3,
+      "model_plus_ctrl_median_ms": 0.595,
+      "rel_total_vs_fixed25": 0.24,
+      "rel_compute_vs_fixed25": 0.91
+    },
+    "fixed_25hz": {
+      "median_ms": 2.587,
+      "p95_ms": 3.573,
+      "mean_ms": 2.719,
+      "stage_median_ms": {
+        "preprocess": 1.917,
+        "infer_1pass": 0.656,
+        "mc_dropout_10x": 0.0,
+        "controller_logic": 0.005
+      },
+      "python_peak_alloc_kb": 92.1,
+      "model_plus_ctrl_median_ms": 0.661,
+      "rel_total_vs_fixed25": 1.0,
+      "rel_compute_vs_fixed25": 1.01
+    },
+    "adaptive_mc_off": {
+      "median_ms": 2.59,
+      "p95_ms": 3.497,
+      "mean_ms": 2.714,
+      "stage_median_ms": {
+        "preprocess": 1.869,
+        "infer_1pass": 0.67,
+        "mc_dropout_10x": 0.0,
+        "controller_logic": 0.0437
+      },
+      "python_peak_alloc_kb": 81.0,
+      "model_plus_ctrl_median_ms": 0.714,
+      "rel_total_vs_fixed25": 1.0,
+      "rel_compute_vs_fixed25": 1.09
+    },
+    "adaptive_mc_on": {
+      "median_ms": 7.882,
+      "p95_ms": 11.524,
+      "mean_ms": 9.125,
+      "stage_median_ms": {
+        "preprocess": 2.016,
+        "infer_1pass": 0.648,
+        "mc_dropout_10x": 5.14,
+        "controller_logic": 0.0446
+      },
+      "python_peak_alloc_kb": 87.4,
+      "model_plus_ctrl_median_ms": 5.833,
+      "rel_total_vs_fixed25": 3.05,
+      "rel_compute_vs_fixed25": 8.89
+    }
+  },
+  "exploratory_ablations": {
+    "multi_rate": [
+      {
+        "name": "Fixed 50 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6561,
+        "accuracy": 0.6478,
+        "avg_hz": 50.0,
+        "sensor_budget_pct": 100.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.4929,
+        "transition_high_rate_pct": 100.0,
+        "per_subject_f1": {
+          "sbj_20": 0.594,
+          "sbj_21": 0.666,
+          "sbj_22": 0.6808,
+          "sbj_23": 0.6517
+        }
+      },
+      {
+        "name": "Fixed 25 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6543,
+        "accuracy": 0.645,
+        "avg_hz": 25.0,
+        "sensor_budget_pct": 50.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.4843,
+        "transition_high_rate_pct": 100.0,
+        "per_subject_f1": {
+          "sbj_20": 0.5892,
+          "sbj_21": 0.6671,
+          "sbj_22": 0.6847,
+          "sbj_23": 0.6454
+        }
+      },
+      {
+        "name": "Fixed 12.5 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6438,
+        "accuracy": 0.6297,
+        "avg_hz": 12.5,
+        "sensor_budget_pct": 25.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.4729,
+        "transition_high_rate_pct": 0.0,
+        "per_subject_f1": {
+          "sbj_20": 0.5752,
+          "sbj_21": 0.6537,
+          "sbj_22": 0.6846,
+          "sbj_23": 0.635
+        }
+      },
+      {
+        "name": "Full GuardedUQ (baseline)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6538,
+        "accuracy": 0.6438,
+        "avg_hz": 20.47,
+        "sensor_budget_pct": 40.9,
+        "switches_per_min": 4.67,
+        "transition_acc": 0.4786,
+        "transition_high_rate_pct": 77.2,
+        "per_subject_f1": {
+          "sbj_20": 0.5885,
+          "sbj_21": 0.6669,
+          "sbj_22": 0.6863,
+          "sbj_23": 0.6433
+        }
+      },
+      {
+        "name": "No MC-Dropout (1x compute)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6507,
+        "accuracy": 0.6409,
+        "avg_hz": 19.16,
+        "sensor_budget_pct": 38.3,
+        "switches_per_min": 5.01,
+        "transition_acc": 0.4729,
+        "transition_high_rate_pct": 72.4,
+        "per_subject_f1": {
+          "sbj_20": 0.5856,
+          "sbj_21": 0.6652,
+          "sbj_22": 0.6837,
+          "sbj_23": 0.6386
+        }
+      },
+      {
+        "name": "No temperature calibration",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6537,
+        "accuracy": 0.6436,
+        "avg_hz": 20.13,
+        "sensor_budget_pct": 40.3,
+        "switches_per_min": 5.08,
+        "transition_acc": 0.4786,
+        "transition_high_rate_pct": 74.9,
+        "per_subject_f1": {
+          "sbj_20": 0.5883,
+          "sbj_21": 0.6676,
+          "sbj_22": 0.6857,
+          "sbj_23": 0.6433
+        }
+      },
+      {
+        "name": "No hysteresis (hold=1)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6454,
+        "accuracy": 0.6344,
+        "avg_hz": 15.94,
+        "sensor_budget_pct": 31.9,
+        "switches_per_min": 19.43,
+        "transition_acc": 0.4558,
+        "transition_high_rate_pct": 54.4,
+        "per_subject_f1": {
+          "sbj_20": 0.5792,
+          "sbj_21": 0.6593,
+          "sbj_22": 0.6794,
+          "sbj_23": 0.6373
+        }
+      },
+      {
+        "name": "No class-change trigger",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6515,
+        "accuracy": 0.6406,
+        "avg_hz": 18.83,
+        "sensor_budget_pct": 37.7,
+        "switches_per_min": 5.76,
+        "transition_acc": 0.4672,
+        "transition_high_rate_pct": 66.7,
+        "per_subject_f1": {
+          "sbj_20": 0.5857,
+          "sbj_21": 0.6659,
+          "sbj_22": 0.681,
+          "sbj_23": 0.6438
+        }
+      },
+      {
+        "name": "Entropy-only (no MI/hold/chg)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6248,
+        "accuracy": 0.6119,
+        "avg_hz": 11.12,
+        "sensor_budget_pct": 22.2,
+        "switches_per_min": 12.77,
+        "transition_acc": 0.4444,
+        "transition_high_rate_pct": 26.5,
+        "per_subject_f1": {
+          "sbj_20": 0.5515,
+          "sbj_21": 0.6468,
+          "sbj_22": 0.6714,
+          "sbj_23": 0.6081
+        }
+      },
+      {
+        "name": "GuardedRA (rate-aware + MC-Dropout)",
+        "group": "guarded_ra_comparison",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6535,
+        "accuracy": 0.6435,
+        "avg_hz": 21.14,
+        "sensor_budget_pct": 42.3,
+        "switches_per_min": 3.64,
+        "transition_acc": 0.4786,
+        "transition_high_rate_pct": 80.1,
+        "per_subject_f1": {
+          "sbj_20": 0.5884,
+          "sbj_21": 0.6669,
+          "sbj_22": 0.6875,
+          "sbj_23": 0.6424
+        }
+      },
+      {
+        "name": "GuardedRA (rate-aware, no MC-Dropout)",
+        "group": "guarded_ra_comparison",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.652,
+        "accuracy": 0.6421,
+        "avg_hz": 20.35,
+        "sensor_budget_pct": 40.7,
+        "switches_per_min": 3.93,
+        "transition_acc": 0.4729,
+        "transition_high_rate_pct": 78.1,
+        "per_subject_f1": {
+          "sbj_20": 0.5868,
+          "sbj_21": 0.6655,
+          "sbj_22": 0.6872,
+          "sbj_23": 0.6401
+        }
+      }
+    ],
+    "high_rate_only": [
+      {
+        "name": "Fixed 50 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6662,
+        "accuracy": 0.654,
+        "avg_hz": 50.0,
+        "sensor_budget_pct": 100.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.51,
+        "transition_high_rate_pct": 100.0,
+        "per_subject_f1": {
+          "sbj_20": 0.6218,
+          "sbj_21": 0.6677,
+          "sbj_22": 0.7122,
+          "sbj_23": 0.6323
+        }
+      },
+      {
+        "name": "Fixed 25 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6597,
+        "accuracy": 0.6447,
+        "avg_hz": 25.0,
+        "sensor_budget_pct": 50.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.51,
+        "transition_high_rate_pct": 100.0,
+        "per_subject_f1": {
+          "sbj_20": 0.6133,
+          "sbj_21": 0.6659,
+          "sbj_22": 0.7101,
+          "sbj_23": 0.6227
+        }
+      },
+      {
+        "name": "Fixed 12.5 Hz",
+        "group": "fixed_reference",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6053,
+        "accuracy": 0.5968,
+        "avg_hz": 12.5,
+        "sensor_budget_pct": 25.0,
+        "switches_per_min": 0.0,
+        "transition_acc": 0.453,
+        "transition_high_rate_pct": 0.0,
+        "per_subject_f1": {
+          "sbj_20": 0.5645,
+          "sbj_21": 0.6296,
+          "sbj_22": 0.661,
+          "sbj_23": 0.5371
+        }
+      },
+      {
+        "name": "Full GuardedUQ (baseline)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6557,
+        "accuracy": 0.6413,
+        "avg_hz": 21.74,
+        "sensor_budget_pct": 43.5,
+        "switches_per_min": 5.54,
+        "transition_acc": 0.5043,
+        "transition_high_rate_pct": 84.6,
+        "per_subject_f1": {
+          "sbj_20": 0.6115,
+          "sbj_21": 0.6636,
+          "sbj_22": 0.7034,
+          "sbj_23": 0.6178
+        }
+      },
+      {
+        "name": "No MC-Dropout (1x compute)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6494,
+        "accuracy": 0.6366,
+        "avg_hz": 20.81,
+        "sensor_budget_pct": 41.6,
+        "switches_per_min": 6.81,
+        "transition_acc": 0.4957,
+        "transition_high_rate_pct": 78.3,
+        "per_subject_f1": {
+          "sbj_20": 0.6014,
+          "sbj_21": 0.6618,
+          "sbj_22": 0.7024,
+          "sbj_23": 0.6078
+        }
+      },
+      {
+        "name": "No temperature calibration",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6553,
+        "accuracy": 0.6407,
+        "avg_hz": 21.16,
+        "sensor_budget_pct": 42.3,
+        "switches_per_min": 5.71,
+        "transition_acc": 0.5043,
+        "transition_high_rate_pct": 82.3,
+        "per_subject_f1": {
+          "sbj_20": 0.6105,
+          "sbj_21": 0.6635,
+          "sbj_22": 0.7041,
+          "sbj_23": 0.6171
+        }
+      },
+      {
+        "name": "No hysteresis (hold=1)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6342,
+        "accuracy": 0.6218,
+        "avg_hz": 18.11,
+        "sensor_budget_pct": 36.2,
+        "switches_per_min": 25.08,
+        "transition_acc": 0.4843,
+        "transition_high_rate_pct": 66.1,
+        "per_subject_f1": {
+          "sbj_20": 0.5919,
+          "sbj_21": 0.641,
+          "sbj_22": 0.691,
+          "sbj_23": 0.5943
+        }
+      },
+      {
+        "name": "No class-change trigger",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6481,
+        "accuracy": 0.6353,
+        "avg_hz": 21.04,
+        "sensor_budget_pct": 42.1,
+        "switches_per_min": 7.16,
+        "transition_acc": 0.5043,
+        "transition_high_rate_pct": 80.9,
+        "per_subject_f1": {
+          "sbj_20": 0.6063,
+          "sbj_21": 0.66,
+          "sbj_22": 0.6991,
+          "sbj_23": 0.6007
+        }
+      },
+      {
+        "name": "Entropy-only (no MI/hold/chg)",
+        "group": "guarded_uq_ablation",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.5672,
+        "accuracy": 0.5742,
+        "avg_hz": 14.82,
+        "sensor_budget_pct": 29.6,
+        "switches_per_min": 29.71,
+        "transition_acc": 0.4758,
+        "transition_high_rate_pct": 47.3,
+        "per_subject_f1": {
+          "sbj_20": 0.5248,
+          "sbj_21": 0.5906,
+          "sbj_22": 0.6338,
+          "sbj_23": 0.5066
+        }
+      },
+      {
+        "name": "GuardedRA (rate-aware + MC-Dropout)",
+        "group": "guarded_ra_comparison",
+        "forward_passes_per_window": 11,
+        "macro_f1": 0.6602,
+        "accuracy": 0.645,
+        "avg_hz": 23.33,
+        "sensor_budget_pct": 46.7,
+        "switches_per_min": 0.91,
+        "transition_acc": 0.5128,
+        "transition_high_rate_pct": 91.7,
+        "per_subject_f1": {
+          "sbj_20": 0.6142,
+          "sbj_21": 0.6659,
+          "sbj_22": 0.711,
+          "sbj_23": 0.6229
+        }
+      },
+      {
+        "name": "GuardedRA (rate-aware, no MC-Dropout)",
+        "group": "guarded_ra_comparison",
+        "forward_passes_per_window": 1,
+        "macro_f1": 0.6601,
+        "accuracy": 0.6449,
+        "avg_hz": 23.21,
+        "sensor_budget_pct": 46.4,
+        "switches_per_min": 0.86,
+        "transition_acc": 0.51,
+        "transition_high_rate_pct": 90.6,
+        "per_subject_f1": {
+          "sbj_20": 0.6142,
+          "sbj_21": 0.6659,
+          "sbj_22": 0.7105,
+          "sbj_23": 0.6229
+        }
+      }
+    ]
+  }
+}
