@@ -25,7 +25,7 @@ Three hypotheses are tested on a strictly participant-disjoint split across all 
 - **Compact Model:** 1D Conv-LSTM (`SmartwatchConvLSTM`, `45,523` parameters, ~180 KB float32) trained in two variants:
   - `high_rate_only`: standard model trained only on 50 Hz windows.
   - `multi_rate`: single model trained with balanced 25% sampling across all four rates.
-- **Offline Closed-Loop Simulation:** Evaluated one unseen participant at a time. At second `t`, the controller observes only the window captured at active rate `r_t`, outputs `y_hat_t`, and chooses `r_{t+1}` for the next second without lookahead.
+- **Offline Closed-Loop Simulation:** Evaluated one unseen participant at a time. At second `t`, the controller uses only the current prediction and uncertainty estimates at active rate `r_t` to select the next sampling rate `r_{t+1}`. Because the offline simulation slices overlapping 2-second windows from precomputed fixed-rate streams, linear interpolation near window boundaries can reference the next decimated sample, and hardware ODR switching transients are not modeled.
 
 ## Results (Locked Test: 4 Official Unseen Participants `sbj_20`–`sbj_23`, 9,201 Windows)
 
@@ -62,7 +62,7 @@ Key findings:
 | `multi_rate` | Guarded rate-aware + UQ | `21.14 Hz` (42.3%) | `0.6535` | `0.6435` | `0.6457` | **`+0.0076 [+0.0040, +0.0111]`** | `3.6` |
 
 Key findings:
-- **Naive unguarded entropy fails:** Across both models, uncalibrated raw-entropy switching stays well below fixed sampling rates and fails to outperform rate-matched random controls (scoring `-3.0` Macro-F1 points below random at `38.0 Hz` on `high_rate_only`).
+- **Naive unguarded entropy fails:** Across both models, uncalibrated raw-entropy switching stays well below fixed sampling rates and shows no reliable gain over rate-matched random controls (all four `multi_rate` 95% CIs cross zero, and `high_rate_only` drops `3.0` Macro-F1 points below random at `38.0 Hz`).
 - **Guarded switching beats both unguarded switching and chance:** On `multi_rate`, pure guarded uncertainty switching (`<= 25 Hz`, chosen on validation) achieves **`0.6505` Macro-F1 at `18.4 Hz` (`36.8%` budget)** and **`0.6538` Macro-F1 at `20.5 Hz` (`40.9%` budget, `4.7` switches/min)** — matching fixed `25 Hz` (`0.6543`) and staying within `0.23` points of full `50 Hz` (`0.6561`) while cutting 50 Hz sensor samples by ~59%.
 - **Even larger gain on a standard 50 Hz-only model:** At `18.2 Hz` (`36.4%` budget), guarded switching reaches `0.6416` Macro-F1 (`+12.0` points above unguarded entropy at similar budget and `+3.4` points above rate-matched random, 95% CI `[+0.0275, +0.0408]`).
 
@@ -74,7 +74,41 @@ During hamstring stretching (`490s–547s`) and lumbar rotation (`670s–755s`),
 
 ### 4. Interactive 3D Workout Replay & Failure Explorer (`demo/index.html`)
 
-Open [`demo/index.html`](demo/index.html) locally in any browser (single self-contained file, no server needed) to inspect strictly unseen test participants (`sbj_22` and `sbj_20`) with full native 50 Hz raw right-wrist data and causally filtered samples alongside the multi-rate controller. Two side-by-side figures visualize the WEAR majority label (left) and live model prediction (right, green on match and red on mismatch), paired with the exact 2-second input window, calibrated entropy, top-3 probabilities, and clickable mismatch jumping.
+Open [`demo/index.html`](demo/index.html) locally in any browser (single self-contained file, no server needed) to inspect strictly unseen test participants (`sbj_22` and `sbj_20`) with full native 50 Hz raw right-wrist data and causally filtered samples alongside the multi-rate controller. Two side-by-side figures visualize the WEAR majority label (left) and live model prediction (right, green on match and red on mismatch), paired with the exact 2-second input window, calibrated entropy, top-3 probabilities, and clickable mismatch jumping. Note: the replay displays the guarded rate-aware controller (`21.1 Hz` mean rate / `0.6535` Macro-F1 across all four unseen participants), while the `20.5 Hz` / `0.6538` Macro-F1 headline result above uses the low-switch uncertainty-only controller.
+
+### 5. Exploratory Compute Footprint & Component Ablation
+
+Because locked test results were already inspected in Sections 1–2, the analysis below (`src/ablation_and_latency.py`, full data in `results/ablation_and_latency.json`) is reported as **exploratory post-hoc diagnostics**.
+
+**Hardware-independent footprint (`SmartwatchConvLSTM`, input `(1, 3, 100)`):** `45,523` parameters (`177.8 KB` float32 weights; `44.5 KB` theoretical INT8), `1,380,416` MACs per single forward pass (`48k` Conv1 + `512k` Conv2 + `819k` LSTM + `1.2k` Linear), and `15,184,576` MACs for `1 + 10` MC-Dropout passes (`11.0x`).
+
+**Host CPU single-window latency (`Apple M1 arm64`, `1` CPU thread, `Python 3.13.5`, `PyTorch 2.12.0`, `N = 250` real `sbj_22` windows):**
+
+| Method (`multi_rate`) | Macro-F1 | Avg Hz | MACs / Window | Model + Ctrl Median (ms) | Total Median / P95 (ms) | Relative Compute vs 25 Hz |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Fixed `50 Hz` | `0.6561` | `50.0` | `1.38M` (`1x`) | `0.595` | `0.608 / 0.826` | `0.91x` |
+| Fixed `25 Hz` | `0.6543` | `25.0` | `1.38M` (`1x`) | `0.661` | `2.587 / 3.573` | `1.00x` |
+| Adaptive `GuardedUQ` (MC-Dropout **OFF**) | `0.6507` | `19.2` | `1.38M` (`1x`) | `0.714` | `2.590 / 3.497` | **`1.09x`** |
+| Adaptive `GuardedUQ` (MC-Dropout **ON**, `10x`) | `0.6538` | `20.5` | `15.18M` (`11x`) | `5.833` | `7.882 / 11.524` | **`8.89x`** |
+
+*Scope note:* Absolute host milliseconds do not transfer to microcontroller smartwatches (e.g., Bangle.js Cortex-M4); parameter size, analytical MACs, and the `1.09x` vs. `8.89x` compute multiplier are the hardware-relevant metrics. Total latency for `<50 Hz` rows includes ~`1.9 ms` of offline `scipy` Butterworth filtering in Python that native accelerometer ODR filters handle in hardware.
+
+**Exploratory component ablation on `multi_rate` (4 unseen participants `sbj_20`–`sbj_23`, all other parameters held fixed):**
+
+| Variant | Passes | Macro-F1 | Avg Hz | Sw / min | Tr. Acc | `sbj_20` | `sbj_21` | `sbj_22` | `sbj_23` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Full `GuardedUQ` (headline low-switch) | `11` | `0.6538` | `20.47` | `4.7` | `0.479` | `0.589` | `0.667` | `0.686` | `0.643` |
+| **No MC-Dropout (`1x` compute)** | **`1`** | **`0.6507`** | **`19.16`** | `5.0` | `0.473` | `0.586` | `0.665` | `0.684` | `0.639` |
+| No temperature calibration (raw entropy) | `11` | `0.6537` | `20.13` | `5.1` | `0.479` | `0.588` | `0.668` | `0.686` | `0.643` |
+| No hysteresis (`hold = 1`) | `11` | `0.6454` | `15.94` | `19.4` | `0.456` | `0.579` | `0.659` | `0.679` | `0.637` |
+| No class-change trigger | `11` | `0.6515` | `18.83` | `5.8` | `0.467` | `0.586` | `0.666` | `0.681` | `0.644` |
+| Entropy-only (no MI / hold / change) | `1` | `0.6248` | `11.12` | `12.8` | `0.444` | `0.551` | `0.647` | `0.671` | `0.608` |
+| *Separate:* `GuardedRA` (rate-aware, MC-Dropout ON) | `11` | `0.6535` | `21.14` | `3.6` | `0.479` | `0.588` | `0.667` | `0.688` | `0.642` |
+| *Separate:* `GuardedRA` (rate-aware, MC-Dropout OFF) | `1` | `0.6520` | `20.35` | `3.9` | `0.473` | `0.587` | `0.665` | `0.687` | `0.640` |
+
+Main exploratory takeaways:
+- **Single-pass control avoids the MC-Dropout compute penalty:** Removing 10-pass MC-Dropout eliminates `10x` redundant forward passes (`1.09x` vs. `8.89x` compute) and reduces average sampling rate to `19.2 Hz` (`23.4%` below fixed `25 Hz`), at a cost of `0.0031` Macro-F1 (`0.6538 -> 0.6507`). On a real watch, `11x` inference cost for `+0.003` Macro-F1 would likely cancel out sensing savings.
+- **Hysteresis drives stability:** Removing `hold = 4` increases rate switching `4.1x` (`4.7 -> 19.4` switches/min) and lowers Macro-F1 across all four unseen participants. On `multi_rate`, temperature scaling alone changes little because balanced multi-rate training already stabilized low-rate calibration (`ECE = 0.045`), whereas on `high_rate_only` calibration and hysteresis both matter strongly (full `high_rate_only` ablation is saved in `results/ablation_and_latency.json`).
 
 ## Limitations
 
@@ -102,6 +136,9 @@ python3 src/plots.py
 
 # 5. Re-embed unseen test participants (sbj_22 & sbj_20) into demo/index.html
 PYTHONPATH=src python3 src/export_demo_data.py
+
+# 6. Run exploratory component ablation and single-thread CPU/MACs benchmark
+PYTHONPATH=src python3 src/ablation_and_latency.py
 ```
 
 ## Project Structure
@@ -117,10 +154,12 @@ guarded-adaptive-sensing/
 │   ├── train_eval.py         # 2-model training, val temperature scaling, test cache export
 │   ├── policies.py           # Offline closed-loop simulator, random controls, block bootstrap
 │   ├── plots.py              # Publication-ready Matplotlib figures
-│   └── export_demo_data.py   # Exports exact 50 Hz & filtered unseen traces into demo/index.html
+│   ├── export_demo_data.py   # Exports exact 50 Hz & filtered unseen traces into demo/index.html
+│   └── ablation_and_latency.py # Exploratory component ablations, MACs & single-thread CPU benchmark
 ├── results/
 │   ├── rate_metrics.json     # Locked test rate degradation & calibration metrics
 │   ├── policy_metrics.json   # Locked test policy Pareto curves & bootstrap CIs
+│   ├── ablation_and_latency.json # Exploratory compute footprint & component ablation outputs
 │   └── fig1..fig3_*.png      # Figures embedded above
 └── requirements.txt
 ```
