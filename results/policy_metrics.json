@@ -3,13 +3,13 @@
     "high_rate_only": {
       "fixed": {
         "50.0": {
-          "macro_f1": 0.6273,
-          "accuracy": 0.6245,
+          "macro_f1": 0.6662,
+          "accuracy": 0.654,
           "avg_hz": 50.0,
           "sensor_budget_pct": 100.0,
-          "overconf_err_ge80": 0.0475,
+          "overconf_err_ge80": 0.034,
           "transition_high_rate_pct": 100.0,
-          "transition_acc": 0.5065,
+          "transition_acc": 0.51,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -18,21 +18,20 @@
             "50.0": 1.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4933,
-            "sbj_20": 0.6034,
-            "sbj_21": 0.6911,
-            "sbj_22": 0.6953,
-            "sbj_23": 0.6329
+            "sbj_20": 0.6218,
+            "sbj_21": 0.6677,
+            "sbj_22": 0.7122,
+            "sbj_23": 0.6323
           }
         },
         "25.0": {
-          "macro_f1": 0.6225,
-          "accuracy": 0.6186,
+          "macro_f1": 0.6597,
+          "accuracy": 0.6447,
           "avg_hz": 25.0,
           "sensor_budget_pct": 50.0,
-          "overconf_err_ge80": 0.0487,
+          "overconf_err_ge80": 0.0345,
           "transition_high_rate_pct": 100.0,
-          "transition_acc": 0.5,
+          "transition_acc": 0.51,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -41,21 +40,20 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.495,
-            "sbj_20": 0.5916,
-            "sbj_21": 0.6881,
-            "sbj_22": 0.6967,
-            "sbj_23": 0.6221
+            "sbj_20": 0.6133,
+            "sbj_21": 0.6659,
+            "sbj_22": 0.7101,
+            "sbj_23": 0.6227
           }
         },
         "12.5": {
-          "macro_f1": 0.5846,
-          "accuracy": 0.5845,
+          "macro_f1": 0.6053,
+          "accuracy": 0.5968,
           "avg_hz": 12.5,
           "sensor_budget_pct": 25.0,
-          "overconf_err_ge80": 0.045,
+          "overconf_err_ge80": 0.0251,
           "transition_high_rate_pct": 0.0,
-          "transition_acc": 0.5,
+          "transition_acc": 0.453,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -64,21 +62,20 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4509,
-            "sbj_20": 0.5495,
-            "sbj_21": 0.6748,
-            "sbj_22": 0.6827,
-            "sbj_23": 0.5441
+            "sbj_20": 0.5645,
+            "sbj_21": 0.6296,
+            "sbj_22": 0.661,
+            "sbj_23": 0.5371
           }
         },
         "6.25": {
-          "macro_f1": 0.452,
-          "accuracy": 0.4781,
+          "macro_f1": 0.4649,
+          "accuracy": 0.4871,
           "avg_hz": 6.25,
           "sensor_budget_pct": 12.5,
-          "overconf_err_ge80": 0.0139,
+          "overconf_err_ge80": 0.0252,
           "transition_high_rate_pct": 0.0,
-          "transition_acc": 0.4159,
+          "transition_acc": 0.3932,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 1.0,
@@ -87,11 +84,10 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.3395,
-            "sbj_20": 0.4048,
-            "sbj_21": 0.5034,
-            "sbj_22": 0.5761,
-            "sbj_23": 0.4088
+            "sbj_20": 0.4236,
+            "sbj_21": 0.4497,
+            "sbj_22": 0.5725,
+            "sbj_23": 0.3954
           }
         }
       },
@@ -101,42 +97,41 @@
             "tau_up": 0.65,
             "tau_down": 0.35
           },
-          "val_avg_hz": 11.87,
-          "val_macro_f1": 0.4449,
+          "val_avg_hz": 12.13,
+          "val_macro_f1": 0.446,
           "test": {
-            "macro_f1": 0.4891,
-            "accuracy": 0.5106,
-            "avg_hz": 14.53,
-            "sensor_budget_pct": 29.1,
-            "overconf_err_ge80": 0.0717,
-            "transition_high_rate_pct": 20.9,
-            "transition_acc": 0.431,
-            "switches_per_min": 4.49,
+            "macro_f1": 0.4931,
+            "accuracy": 0.5143,
+            "avg_hz": 12.79,
+            "sensor_budget_pct": 25.6,
+            "overconf_err_ge80": 0.0788,
+            "transition_high_rate_pct": 21.4,
+            "transition_acc": 0.4245,
+            "switches_per_min": 3.71,
             "rate_distribution": {
-              "6.25": 0.8108,
+              "6.25": 0.8506,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.1892
+              "50.0": 0.1494
             },
             "per_subject_f1": {
-              "sbj_19": 0.398,
-              "sbj_20": 0.4407,
-              "sbj_21": 0.5615,
-              "sbj_22": 0.5787,
-              "sbj_23": 0.4611
+              "sbj_20": 0.4553,
+              "sbj_21": 0.4873,
+              "sbj_22": 0.5835,
+              "sbj_23": 0.4352
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.4925,
-            "macro_f1_std": 0.0023,
-            "accuracy_mean": 0.5061,
-            "avg_hz": 14.52,
-            "sensor_budget_pct": 29.0
+            "macro_f1_mean": 0.5016,
+            "macro_f1_std": 0.0022,
+            "accuracy_mean": 0.5124,
+            "avg_hz": 12.8,
+            "sensor_budget_pct": 25.6
           },
           "bootstrap_vs_random": {
-            "mean_diff": -0.0054,
-            "ci95_low": -0.0147,
-            "ci95_high": 0.0037
+            "mean_diff": -0.0073,
+            "ci95_low": -0.015,
+            "ci95_high": 0.0021
           }
         },
         {
@@ -144,85 +139,83 @@
             "tau_up": 0.55,
             "tau_down": 0.45
           },
-          "val_avg_hz": 17.89,
-          "val_macro_f1": 0.4812,
+          "val_avg_hz": 16.53,
+          "val_macro_f1": 0.4779,
           "test": {
-            "macro_f1": 0.5201,
-            "accuracy": 0.5344,
-            "avg_hz": 18.27,
-            "sensor_budget_pct": 36.5,
-            "overconf_err_ge80": 0.0715,
-            "transition_high_rate_pct": 31.0,
-            "transition_acc": 0.4547,
-            "switches_per_min": 12.84,
+            "macro_f1": 0.5211,
+            "accuracy": 0.5372,
+            "avg_hz": 16.99,
+            "sensor_budget_pct": 34.0,
+            "overconf_err_ge80": 0.0786,
+            "transition_high_rate_pct": 30.5,
+            "transition_acc": 0.4387,
+            "switches_per_min": 11.31,
             "rate_distribution": {
-              "6.25": 0.7253,
+              "6.25": 0.7546,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.2747
+              "50.0": 0.2454
             },
             "per_subject_f1": {
-              "sbj_19": 0.4115,
-              "sbj_20": 0.4841,
-              "sbj_21": 0.6029,
-              "sbj_22": 0.6095,
-              "sbj_23": 0.4847
+              "sbj_20": 0.4858,
+              "sbj_21": 0.5371,
+              "sbj_22": 0.5987,
+              "sbj_23": 0.4565
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5092,
-            "macro_f1_std": 0.0022,
-            "accuracy_mean": 0.5189,
-            "avg_hz": 18.25,
-            "sensor_budget_pct": 36.5
+            "macro_f1_mean": 0.5228,
+            "macro_f1_std": 0.003,
+            "accuracy_mean": 0.5283,
+            "avg_hz": 16.99,
+            "sensor_budget_pct": 34.0
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0084,
-            "ci95_low": -0.0004,
-            "ci95_high": 0.0187
+            "mean_diff": 0.0013,
+            "ci95_low": -0.0087,
+            "ci95_high": 0.0128
           }
         },
         {
           "config": {
             "tau_up": 0.45,
-            "tau_down": 0.45
+            "tau_down": 0.35
           },
-          "val_avg_hz": 23.64,
-          "val_macro_f1": 0.507,
+          "val_avg_hz": 28.54,
+          "val_macro_f1": 0.5073,
           "test": {
-            "macro_f1": 0.5376,
-            "accuracy": 0.5505,
-            "avg_hz": 23.69,
-            "sensor_budget_pct": 47.4,
-            "overconf_err_ge80": 0.0703,
-            "transition_high_rate_pct": 47.4,
-            "transition_acc": 0.4655,
-            "switches_per_min": 19.46,
+            "macro_f1": 0.549,
+            "accuracy": 0.5657,
+            "avg_hz": 26.22,
+            "sensor_budget_pct": 52.4,
+            "overconf_err_ge80": 0.0765,
+            "transition_high_rate_pct": 56.7,
+            "transition_acc": 0.4701,
+            "switches_per_min": 13.62,
             "rate_distribution": {
-              "6.25": 0.6014,
+              "6.25": 0.5436,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.3986
+              "50.0": 0.4564
             },
             "per_subject_f1": {
-              "sbj_19": 0.4321,
-              "sbj_20": 0.5047,
-              "sbj_21": 0.617,
-              "sbj_22": 0.6233,
-              "sbj_23": 0.499
+              "sbj_20": 0.5113,
+              "sbj_21": 0.5624,
+              "sbj_22": 0.623,
+              "sbj_23": 0.487
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5313,
-            "macro_f1_std": 0.002,
-            "accuracy_mean": 0.5369,
-            "avg_hz": 23.72,
-            "sensor_budget_pct": 47.4
+            "macro_f1_mean": 0.5666,
+            "macro_f1_std": 0.0033,
+            "accuracy_mean": 0.5641,
+            "avg_hz": 26.26,
+            "sensor_budget_pct": 52.5
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0063,
-            "ci95_low": -0.0019,
-            "ci95_high": 0.0159
+            "mean_diff": -0.0174,
+            "ci95_low": -0.0297,
+            "ci95_high": -0.0039
           }
         },
         {
@@ -230,42 +223,41 @@
             "tau_up": 0.25,
             "tau_down": 0.25
           },
-          "val_avg_hz": 41.24,
-          "val_macro_f1": 0.5401,
+          "val_avg_hz": 40.75,
+          "val_macro_f1": 0.5506,
           "test": {
-            "macro_f1": 0.5681,
-            "accuracy": 0.5806,
-            "avg_hz": 39.44,
-            "sensor_budget_pct": 78.9,
-            "overconf_err_ge80": 0.0644,
-            "transition_high_rate_pct": 82.5,
-            "transition_acc": 0.5,
-            "switches_per_min": 14.0,
+            "macro_f1": 0.5855,
+            "accuracy": 0.5934,
+            "avg_hz": 38.03,
+            "sensor_budget_pct": 76.1,
+            "overconf_err_ge80": 0.0721,
+            "transition_high_rate_pct": 79.8,
+            "transition_acc": 0.4929,
+            "switches_per_min": 14.2,
             "rate_distribution": {
-              "6.25": 0.2413,
+              "6.25": 0.2736,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.7587
+              "50.0": 0.7264
             },
             "per_subject_f1": {
-              "sbj_19": 0.4663,
-              "sbj_20": 0.5345,
-              "sbj_21": 0.6338,
-              "sbj_22": 0.6443,
-              "sbj_23": 0.5482
+              "sbj_20": 0.549,
+              "sbj_21": 0.5968,
+              "sbj_22": 0.6438,
+              "sbj_23": 0.5335
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5897,
-            "macro_f1_std": 0.0019,
-            "accuracy_mean": 0.5892,
-            "avg_hz": 39.47,
-            "sensor_budget_pct": 78.9
+            "macro_f1_mean": 0.6167,
+            "macro_f1_std": 0.0029,
+            "accuracy_mean": 0.6085,
+            "avg_hz": 38.05,
+            "sensor_budget_pct": 76.1
           },
           "bootstrap_vs_random": {
-            "mean_diff": -0.0216,
-            "ci95_low": -0.0292,
-            "ci95_high": -0.0128
+            "mean_diff": -0.0299,
+            "ci95_low": -0.0406,
+            "ci95_high": -0.0186
           }
         }
       ],
@@ -274,7 +266,7 @@
           "config": {
             "tau_ent_up": 0.7,
             "tau_ent_down": 0.5,
-            "tau_mi_up": 0.1837,
+            "tau_mi_up": 0.1782,
             "hold_steps": 2,
             "allowed_rates": [
               6.25,
@@ -282,92 +274,90 @@
               25.0
             ]
           },
-          "val_avg_hz": 17.61,
-          "val_macro_f1": 0.5996,
+          "val_avg_hz": 17.69,
+          "val_macro_f1": 0.592,
           "test": {
-            "macro_f1": 0.6073,
-            "accuracy": 0.6034,
-            "avg_hz": 17.94,
-            "sensor_budget_pct": 35.9,
-            "overconf_err_ge80": 0.0358,
-            "transition_high_rate_pct": 65.5,
-            "transition_acc": 0.4871,
-            "switches_per_min": 11.42,
+            "macro_f1": 0.6416,
+            "accuracy": 0.6281,
+            "avg_hz": 18.19,
+            "sensor_budget_pct": 36.4,
+            "overconf_err_ge80": 0.0277,
+            "transition_high_rate_pct": 70.7,
+            "transition_acc": 0.49,
+            "switches_per_min": 11.14,
             "rate_distribution": {
-              "6.25": 0.2758,
-              "12.5": 0.1514,
-              "25.0": 0.5728,
+              "6.25": 0.2624,
+              "12.5": 0.1516,
+              "25.0": 0.586,
               "50.0": 0.0
             },
             "per_subject_f1": {
-              "sbj_19": 0.4811,
-              "sbj_20": 0.5814,
-              "sbj_21": 0.671,
-              "sbj_22": 0.6805,
-              "sbj_23": 0.6027
+              "sbj_20": 0.5974,
+              "sbj_21": 0.6498,
+              "sbj_22": 0.696,
+              "sbj_23": 0.5999
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5755,
-            "macro_f1_std": 0.0023,
-            "accuracy_mean": 0.575,
-            "avg_hz": 17.95,
-            "sensor_budget_pct": 35.9
+            "macro_f1_mean": 0.6063,
+            "macro_f1_std": 0.0028,
+            "accuracy_mean": 0.5968,
+            "avg_hz": 18.19,
+            "sensor_budget_pct": 36.4
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.031,
-            "ci95_low": 0.0233,
-            "ci95_high": 0.0384
+            "mean_diff": 0.0338,
+            "ci95_low": 0.0275,
+            "ci95_high": 0.0408
           }
         },
         {
           "config": {
-            "tau_ent_up": 0.6,
+            "tau_ent_up": 0.5,
             "tau_ent_down": 0.5,
-            "tau_mi_up": 0.1273,
-            "hold_steps": 6,
+            "tau_mi_up": 0.1255,
+            "hold_steps": 4,
             "allowed_rates": [
               6.25,
               12.5,
               25.0
             ]
           },
-          "val_avg_hz": 21.95,
-          "val_macro_f1": 0.6209,
+          "val_avg_hz": 21.86,
+          "val_macro_f1": 0.6086,
           "test": {
-            "macro_f1": 0.6213,
-            "accuracy": 0.6173,
-            "avg_hz": 22.22,
-            "sensor_budget_pct": 44.4,
-            "overconf_err_ge80": 0.0457,
-            "transition_high_rate_pct": 86.0,
-            "transition_acc": 0.4978,
-            "switches_per_min": 2.96,
+            "macro_f1": 0.6557,
+            "accuracy": 0.6413,
+            "avg_hz": 21.74,
+            "sensor_budget_pct": 43.5,
+            "overconf_err_ge80": 0.0323,
+            "transition_high_rate_pct": 84.6,
+            "transition_acc": 0.5043,
+            "switches_per_min": 5.54,
             "rate_distribution": {
-              "6.25": 0.0906,
-              "12.5": 0.0862,
-              "25.0": 0.8233,
+              "6.25": 0.1061,
+              "12.5": 0.1015,
+              "25.0": 0.7924,
               "50.0": 0.0
             },
             "per_subject_f1": {
-              "sbj_19": 0.4933,
-              "sbj_20": 0.5912,
-              "sbj_21": 0.686,
-              "sbj_22": 0.6961,
-              "sbj_23": 0.6198
+              "sbj_20": 0.6115,
+              "sbj_21": 0.6636,
+              "sbj_22": 0.7034,
+              "sbj_23": 0.6178
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.6055,
-            "macro_f1_std": 0.0011,
-            "accuracy_mean": 0.6028,
-            "avg_hz": 22.23,
-            "sensor_budget_pct": 44.5
+            "macro_f1_mean": 0.6361,
+            "macro_f1_std": 0.002,
+            "accuracy_mean": 0.6235,
+            "avg_hz": 21.73,
+            "sensor_budget_pct": 43.5
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0151,
-            "ci95_low": 0.0117,
-            "ci95_high": 0.0188
+            "mean_diff": 0.0185,
+            "ci95_low": 0.0135,
+            "ci95_high": 0.0234
           }
         }
       ],
@@ -385,221 +375,220 @@
           "lunges (complex)"
         ],
         "config": {
-          "tau_ent_up": 0.45,
-          "tau_ent_down": 0.45,
-          "tau_mi_up": 0.1542,
-          "hold_steps": 4,
+          "tau_ent_up": 0.55,
+          "tau_ent_down": 0.25,
+          "tau_mi_up": 0.1782,
+          "hold_steps": 2,
           "allowed_rates": [
             6.25,
             12.5,
             25.0
           ]
         },
-        "val_avg_hz": 22.86,
-        "val_macro_f1": 0.6239,
+        "val_avg_hz": 23.7,
+        "val_macro_f1": 0.6123,
         "test": {
-          "macro_f1": 0.6227,
-          "accuracy": 0.6187,
-          "avg_hz": 22.76,
-          "sensor_budget_pct": 45.5,
-          "overconf_err_ge80": 0.0437,
-          "transition_high_rate_pct": 90.7,
-          "transition_acc": 0.5,
-          "switches_per_min": 2.5,
+          "macro_f1": 0.6602,
+          "accuracy": 0.645,
+          "avg_hz": 23.33,
+          "sensor_budget_pct": 46.7,
+          "overconf_err_ge80": 0.0328,
+          "transition_high_rate_pct": 91.7,
+          "transition_acc": 0.5128,
+          "switches_per_min": 0.91,
           "rate_distribution": {
-            "6.25": 0.085,
-            "12.5": 0.0519,
-            "25.0": 0.8632,
+            "6.25": 0.0658,
+            "12.5": 0.0348,
+            "25.0": 0.8995,
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4931,
-            "sbj_20": 0.5918,
-            "sbj_21": 0.6881,
-            "sbj_22": 0.699,
-            "sbj_23": 0.6225
+            "sbj_20": 0.6142,
+            "sbj_21": 0.6659,
+            "sbj_22": 0.711,
+            "sbj_23": 0.6229
           }
         },
         "random_matched": {
-          "macro_f1_mean": 0.6076,
-          "macro_f1_std": 0.0011,
-          "accuracy_mean": 0.6049,
-          "avg_hz": 22.76,
-          "sensor_budget_pct": 45.5
+          "macro_f1_mean": 0.6467,
+          "macro_f1_std": 0.0014,
+          "accuracy_mean": 0.6329,
+          "avg_hz": 23.34,
+          "sensor_budget_pct": 46.7
         },
         "bootstrap_vs_random": {
-          "mean_diff": 0.0153,
-          "ci95_low": 0.0121,
-          "ci95_high": 0.0188
+          "mean_diff": 0.0124,
+          "ci95_low": 0.009,
+          "ci95_high": 0.0153
         },
         "bootstrap_vs_fixed_12_5": {
-          "mean_diff": 0.0388,
-          "ci95_low": 0.0258,
-          "ci95_high": 0.0509
+          "mean_diff": 0.0548,
+          "ci95_low": 0.0399,
+          "ci95_high": 0.0715
         },
         "bootstrap_vs_fixed_6_25": {
-          "mean_diff": 0.1689,
-          "ci95_low": 0.1474,
-          "ci95_high": 0.1862
+          "mean_diff": 0.1945,
+          "ci95_low": 0.1704,
+          "ci95_high": 0.2142
         }
       },
       "h1_per_class": {
         "per_class": {
           "null": {
-            "50.0": 0.6218,
-            "25.0": 0.6137,
-            "12.5": 0.579,
-            "6.25": 0.4858,
-            "drop_50_to_6_25": 0.1361
+            "50.0": 0.6176,
+            "25.0": 0.599,
+            "12.5": 0.5551,
+            "6.25": 0.4768,
+            "drop_50_to_6_25": 0.1408
           },
           "jogging": {
-            "50.0": 0.794,
-            "25.0": 0.8004,
-            "12.5": 0.7797,
-            "6.25": 0.1443,
-            "drop_50_to_6_25": 0.6497
+            "50.0": 0.8822,
+            "25.0": 0.8843,
+            "12.5": 0.8482,
+            "6.25": 0.1542,
+            "drop_50_to_6_25": 0.728
           },
           "jogging (rotating arms)": {
-            "50.0": 0.8102,
-            "25.0": 0.7758,
-            "12.5": 0.6331,
-            "6.25": 0.2984,
-            "drop_50_to_6_25": 0.5119
+            "50.0": 0.8505,
+            "25.0": 0.8288,
+            "12.5": 0.6211,
+            "6.25": 0.246,
+            "drop_50_to_6_25": 0.6045
           },
           "jogging (skipping)": {
-            "50.0": 0.7952,
-            "25.0": 0.8113,
-            "12.5": 0.7927,
-            "6.25": 0.5752,
-            "drop_50_to_6_25": 0.22
+            "50.0": 0.8247,
+            "25.0": 0.8235,
+            "12.5": 0.7862,
+            "6.25": 0.5751,
+            "drop_50_to_6_25": 0.2496
           },
           "jogging (sidesteps)": {
-            "50.0": 0.8664,
-            "25.0": 0.8594,
-            "12.5": 0.8194,
-            "6.25": 0.6331,
-            "drop_50_to_6_25": 0.2333
+            "50.0": 0.831,
+            "25.0": 0.831,
+            "12.5": 0.7529,
+            "6.25": 0.5606,
+            "drop_50_to_6_25": 0.2704
           },
           "jogging (butt-kicks)": {
-            "50.0": 0.6629,
-            "25.0": 0.6319,
-            "12.5": 0.4051,
-            "6.25": 0.0276,
-            "drop_50_to_6_25": 0.6353
+            "50.0": 0.7802,
+            "25.0": 0.77,
+            "12.5": 0.4729,
+            "6.25": 0.0,
+            "drop_50_to_6_25": 0.7802
           },
           "stretching (triceps)": {
-            "50.0": 0.7211,
-            "25.0": 0.7149,
-            "12.5": 0.6982,
-            "6.25": 0.6986,
-            "drop_50_to_6_25": 0.0225
+            "50.0": 0.8077,
+            "25.0": 0.8015,
+            "12.5": 0.7969,
+            "6.25": 0.7824,
+            "drop_50_to_6_25": 0.0254
           },
           "stretching (lunging)": {
-            "50.0": 0.4358,
-            "25.0": 0.4319,
-            "12.5": 0.4225,
-            "6.25": 0.4017,
-            "drop_50_to_6_25": 0.0342
+            "50.0": 0.4455,
+            "25.0": 0.4375,
+            "12.5": 0.4183,
+            "6.25": 0.4011,
+            "drop_50_to_6_25": 0.0444
           },
           "stretching (shoulders)": {
-            "50.0": 0.3089,
-            "25.0": 0.3186,
-            "12.5": 0.3321,
-            "6.25": 0.3208,
-            "drop_50_to_6_25": -0.0119
+            "50.0": 0.3799,
+            "25.0": 0.3685,
+            "12.5": 0.3462,
+            "6.25": 0.3469,
+            "drop_50_to_6_25": 0.033
           },
           "stretching (hamstrings)": {
-            "50.0": 0.6285,
-            "25.0": 0.6243,
-            "12.5": 0.6129,
-            "6.25": 0.584,
-            "drop_50_to_6_25": 0.0445
+            "50.0": 0.6198,
+            "25.0": 0.6137,
+            "12.5": 0.5916,
+            "6.25": 0.5625,
+            "drop_50_to_6_25": 0.0573
           },
           "stretching (lumbar rotation)": {
-            "50.0": 0.5935,
-            "25.0": 0.5875,
-            "12.5": 0.5759,
-            "6.25": 0.5498,
-            "drop_50_to_6_25": 0.0437
+            "50.0": 0.6714,
+            "25.0": 0.6673,
+            "12.5": 0.6626,
+            "6.25": 0.6471,
+            "drop_50_to_6_25": 0.0243
           },
           "push-ups": {
-            "50.0": 0.598,
-            "25.0": 0.6013,
-            "12.5": 0.5837,
-            "6.25": 0.5422,
-            "drop_50_to_6_25": 0.0559
+            "50.0": 0.6449,
+            "25.0": 0.6369,
+            "12.5": 0.6089,
+            "6.25": 0.5671,
+            "drop_50_to_6_25": 0.0778
           },
           "push-ups (complex)": {
-            "50.0": 0.5321,
-            "25.0": 0.5309,
-            "12.5": 0.535,
-            "6.25": 0.4802,
-            "drop_50_to_6_25": 0.0519
+            "50.0": 0.6024,
+            "25.0": 0.5941,
+            "12.5": 0.5929,
+            "6.25": 0.5114,
+            "drop_50_to_6_25": 0.091
           },
           "sit-ups": {
-            "50.0": 0.5511,
-            "25.0": 0.5353,
-            "12.5": 0.5062,
-            "6.25": 0.4588,
-            "drop_50_to_6_25": 0.0923
+            "50.0": 0.5975,
+            "25.0": 0.5881,
+            "12.5": 0.5839,
+            "6.25": 0.5767,
+            "drop_50_to_6_25": 0.0209
           },
           "sit-ups (complex)": {
-            "50.0": 0.5833,
-            "25.0": 0.5643,
-            "12.5": 0.536,
-            "6.25": 0.4712,
-            "drop_50_to_6_25": 0.1122
+            "50.0": 0.5633,
+            "25.0": 0.5618,
+            "12.5": 0.5191,
+            "6.25": 0.4354,
+            "drop_50_to_6_25": 0.128
           },
           "burpees": {
-            "50.0": 0.6549,
-            "25.0": 0.6579,
-            "12.5": 0.632,
-            "6.25": 0.496,
-            "drop_50_to_6_25": 0.1589
+            "50.0": 0.6741,
+            "25.0": 0.6743,
+            "12.5": 0.617,
+            "6.25": 0.5127,
+            "drop_50_to_6_25": 0.1613
           },
           "lunges": {
-            "50.0": 0.4304,
-            "25.0": 0.4339,
-            "12.5": 0.3836,
-            "6.25": 0.2449,
-            "drop_50_to_6_25": 0.1855
+            "50.0": 0.5017,
+            "25.0": 0.5,
+            "12.5": 0.4345,
+            "6.25": 0.2831,
+            "drop_50_to_6_25": 0.2185
           },
           "lunges (complex)": {
-            "50.0": 0.7005,
-            "25.0": 0.7085,
-            "12.5": 0.6659,
-            "6.25": 0.6089,
-            "drop_50_to_6_25": 0.0916
+            "50.0": 0.6951,
+            "25.0": 0.701,
+            "12.5": 0.6656,
+            "6.25": 0.607,
+            "drop_50_to_6_25": 0.0881
           },
           "bench-dips": {
-            "50.0": 0.6302,
-            "25.0": 0.6263,
-            "12.5": 0.6135,
-            "6.25": 0.5675,
-            "drop_50_to_6_25": 0.0627
+            "50.0": 0.6681,
+            "25.0": 0.6532,
+            "12.5": 0.6272,
+            "6.25": 0.5869,
+            "drop_50_to_6_25": 0.0812
           }
         },
         "groups": {
           "fast_cardio": {
-            "50.0": 0.7639,
-            "25.0": 0.7561,
-            "12.5": 0.677,
-            "6.25": 0.3624,
-            "drop_50_to_6_25": 0.4015
+            "50.0": 0.8071,
+            "25.0": 0.802,
+            "12.5": 0.6831,
+            "6.25": 0.3414,
+            "drop_50_to_6_25": 0.4657
           },
           "strength_medium": {
-            "50.0": 0.5751,
-            "25.0": 0.5715,
-            "12.5": 0.5463,
-            "6.25": 0.482,
-            "drop_50_to_6_25": 0.0931
+            "50.0": 0.6104,
+            "25.0": 0.605,
+            "12.5": 0.576,
+            "6.25": 0.5097,
+            "drop_50_to_6_25": 0.1008
           },
           "slow_static": {
-            "50.0": 0.5516,
-            "25.0": 0.5485,
-            "12.5": 0.5368,
-            "6.25": 0.5068,
-            "drop_50_to_6_25": 0.0448
+            "50.0": 0.5903,
+            "25.0": 0.5813,
+            "12.5": 0.5618,
+            "6.25": 0.5361,
+            "drop_50_to_6_25": 0.0542
           }
         }
       }
@@ -607,13 +596,13 @@
     "multi_rate": {
       "fixed": {
         "50.0": {
-          "macro_f1": 0.6255,
-          "accuracy": 0.6245,
+          "macro_f1": 0.6561,
+          "accuracy": 0.6478,
           "avg_hz": 50.0,
           "sensor_budget_pct": 100.0,
-          "overconf_err_ge80": 0.0442,
+          "overconf_err_ge80": 0.035,
           "transition_high_rate_pct": 100.0,
-          "transition_acc": 0.4871,
+          "transition_acc": 0.4929,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -622,21 +611,20 @@
             "50.0": 1.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4799,
-            "sbj_20": 0.611,
-            "sbj_21": 0.6648,
-            "sbj_22": 0.6939,
-            "sbj_23": 0.6457
+            "sbj_20": 0.594,
+            "sbj_21": 0.666,
+            "sbj_22": 0.6808,
+            "sbj_23": 0.6517
           }
         },
         "25.0": {
-          "macro_f1": 0.6229,
-          "accuracy": 0.6208,
+          "macro_f1": 0.6543,
+          "accuracy": 0.645,
           "avg_hz": 25.0,
           "sensor_budget_pct": 50.0,
-          "overconf_err_ge80": 0.0436,
+          "overconf_err_ge80": 0.034,
           "transition_high_rate_pct": 100.0,
-          "transition_acc": 0.4806,
+          "transition_acc": 0.4843,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -645,21 +633,20 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4784,
-            "sbj_20": 0.6056,
-            "sbj_21": 0.6689,
-            "sbj_22": 0.6904,
-            "sbj_23": 0.6425
+            "sbj_20": 0.5892,
+            "sbj_21": 0.6671,
+            "sbj_22": 0.6847,
+            "sbj_23": 0.6454
           }
         },
         "12.5": {
-          "macro_f1": 0.6121,
-          "accuracy": 0.6066,
+          "macro_f1": 0.6438,
+          "accuracy": 0.6297,
           "avg_hz": 12.5,
           "sensor_budget_pct": 25.0,
-          "overconf_err_ge80": 0.0409,
+          "overconf_err_ge80": 0.0321,
           "transition_high_rate_pct": 0.0,
-          "transition_acc": 0.4784,
+          "transition_acc": 0.4729,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 0.0,
@@ -668,21 +655,20 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4615,
-            "sbj_20": 0.5947,
-            "sbj_21": 0.6624,
-            "sbj_22": 0.6914,
-            "sbj_23": 0.6259
+            "sbj_20": 0.5752,
+            "sbj_21": 0.6537,
+            "sbj_22": 0.6846,
+            "sbj_23": 0.635
           }
         },
         "6.25": {
-          "macro_f1": 0.5781,
-          "accuracy": 0.5659,
+          "macro_f1": 0.6009,
+          "accuracy": 0.5835,
           "avg_hz": 6.25,
           "sensor_budget_pct": 12.5,
-          "overconf_err_ge80": 0.032,
+          "overconf_err_ge80": 0.021,
           "transition_high_rate_pct": 0.0,
-          "transition_acc": 0.4547,
+          "transition_acc": 0.4074,
           "switches_per_min": 0.0,
           "rate_distribution": {
             "6.25": 1.0,
@@ -691,11 +677,10 @@
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4246,
-            "sbj_20": 0.5446,
-            "sbj_21": 0.6385,
-            "sbj_22": 0.6722,
-            "sbj_23": 0.5853
+            "sbj_20": 0.5267,
+            "sbj_21": 0.6197,
+            "sbj_22": 0.6651,
+            "sbj_23": 0.5737
           }
         }
       },
@@ -705,42 +690,41 @@
             "tau_up": 0.65,
             "tau_down": 0.35
           },
-          "val_avg_hz": 11.86,
-          "val_macro_f1": 0.5858,
+          "val_avg_hz": 12.66,
+          "val_macro_f1": 0.586,
           "test": {
-            "macro_f1": 0.5853,
-            "accuracy": 0.5777,
-            "avg_hz": 12.47,
-            "sensor_budget_pct": 24.9,
-            "overconf_err_ge80": 0.0579,
-            "transition_high_rate_pct": 14.9,
-            "transition_acc": 0.4634,
-            "switches_per_min": 2.77,
+            "macro_f1": 0.6125,
+            "accuracy": 0.5972,
+            "avg_hz": 13.05,
+            "sensor_budget_pct": 26.1,
+            "overconf_err_ge80": 0.0458,
+            "transition_high_rate_pct": 21.4,
+            "transition_acc": 0.4274,
+            "switches_per_min": 2.81,
             "rate_distribution": {
-              "6.25": 0.8577,
+              "6.25": 0.8446,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.1423
+              "50.0": 0.1554
             },
             "per_subject_f1": {
-              "sbj_19": 0.4301,
-              "sbj_20": 0.5585,
-              "sbj_21": 0.6479,
-              "sbj_22": 0.6713,
-              "sbj_23": 0.5992
+              "sbj_20": 0.5407,
+              "sbj_21": 0.6394,
+              "sbj_22": 0.6531,
+              "sbj_23": 0.598
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5853,
-            "macro_f1_std": 0.001,
-            "accuracy_mean": 0.5745,
-            "avg_hz": 12.5,
-            "sensor_budget_pct": 25.0
+            "macro_f1_mean": 0.6096,
+            "macro_f1_std": 0.0014,
+            "accuracy_mean": 0.5935,
+            "avg_hz": 13.05,
+            "sensor_budget_pct": 26.1
           },
           "bootstrap_vs_random": {
-            "mean_diff": -0.0007,
-            "ci95_low": -0.0051,
-            "ci95_high": 0.0035
+            "mean_diff": 0.0007,
+            "ci95_low": -0.0057,
+            "ci95_high": 0.0068
           }
         },
         {
@@ -748,137 +732,134 @@
             "tau_up": 0.55,
             "tau_down": 0.45
           },
-          "val_avg_hz": 16.47,
-          "val_macro_f1": 0.5908,
+          "val_avg_hz": 16.81,
+          "val_macro_f1": 0.589,
           "test": {
-            "macro_f1": 0.5948,
-            "accuracy": 0.59,
-            "avg_hz": 16.97,
-            "sensor_budget_pct": 33.9,
-            "overconf_err_ge80": 0.0577,
-            "transition_high_rate_pct": 26.7,
-            "transition_acc": 0.4547,
-            "switches_per_min": 9.76,
+            "macro_f1": 0.6209,
+            "accuracy": 0.6085,
+            "avg_hz": 16.73,
+            "sensor_budget_pct": 33.5,
+            "overconf_err_ge80": 0.0458,
+            "transition_high_rate_pct": 30.2,
+            "transition_acc": 0.4359,
+            "switches_per_min": 9.38,
             "rate_distribution": {
-              "6.25": 0.7551,
+              "6.25": 0.7604,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.2449
+              "50.0": 0.2396
             },
             "per_subject_f1": {
-              "sbj_19": 0.4349,
-              "sbj_20": 0.5716,
-              "sbj_21": 0.6532,
-              "sbj_22": 0.6879,
-              "sbj_23": 0.6103
+              "sbj_20": 0.551,
+              "sbj_21": 0.6468,
+              "sbj_22": 0.6615,
+              "sbj_23": 0.6046
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.5901,
-            "macro_f1_std": 0.001,
-            "accuracy_mean": 0.5805,
-            "avg_hz": 16.98,
-            "sensor_budget_pct": 34.0
+            "macro_f1_mean": 0.6145,
+            "macro_f1_std": 0.0018,
+            "accuracy_mean": 0.5991,
+            "avg_hz": 16.74,
+            "sensor_budget_pct": 33.5
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0053,
-            "ci95_low": -0.0002,
-            "ci95_high": 0.0107
-          }
-        },
-        {
-          "config": {
-            "tau_up": 0.55,
-            "tau_down": 0.25
-          },
-          "val_avg_hz": 29.4,
-          "val_macro_f1": 0.5985,
-          "test": {
-            "macro_f1": 0.6052,
-            "accuracy": 0.6062,
-            "avg_hz": 29.64,
-            "sensor_budget_pct": 59.3,
-            "overconf_err_ge80": 0.0545,
-            "transition_high_rate_pct": 58.8,
-            "transition_acc": 0.4677,
-            "switches_per_min": 4.58,
-            "rate_distribution": {
-              "6.25": 0.4654,
-              "12.5": 0.0,
-              "25.0": 0.0,
-              "50.0": 0.5346
-            },
-            "per_subject_f1": {
-              "sbj_19": 0.4517,
-              "sbj_20": 0.582,
-              "sbj_21": 0.6575,
-              "sbj_22": 0.6868,
-              "sbj_23": 0.6254
-            }
-          },
-          "random_matched": {
-            "macro_f1_mean": 0.6033,
-            "macro_f1_std": 0.0013,
-            "accuracy_mean": 0.5972,
-            "avg_hz": 29.65,
-            "sensor_budget_pct": 59.3
-          },
-          "bootstrap_vs_random": {
-            "mean_diff": 0.0022,
-            "ci95_low": -0.0032,
-            "ci95_high": 0.0075
+            "mean_diff": 0.0029,
+            "ci95_low": -0.003,
+            "ci95_high": 0.0085
           }
         },
         {
           "config": {
             "tau_up": 0.45,
-            "tau_down": 0.15
+            "tau_down": 0.35
           },
-          "val_avg_hz": 41.55,
-          "val_macro_f1": 0.6076,
+          "val_avg_hz": 28.08,
+          "val_macro_f1": 0.5983,
           "test": {
-            "macro_f1": 0.6179,
-            "accuracy": 0.6187,
-            "avg_hz": 40.54,
-            "sensor_budget_pct": 81.1,
-            "overconf_err_ge80": 0.0527,
-            "transition_high_rate_pct": 85.8,
-            "transition_acc": 0.4871,
-            "switches_per_min": 3.32,
+            "macro_f1": 0.6334,
+            "accuracy": 0.6247,
+            "avg_hz": 26.05,
+            "sensor_budget_pct": 52.1,
+            "overconf_err_ge80": 0.0452,
+            "transition_high_rate_pct": 52.4,
+            "transition_acc": 0.4587,
+            "switches_per_min": 11.4,
             "rate_distribution": {
-              "6.25": 0.2162,
+              "6.25": 0.5473,
               "12.5": 0.0,
               "25.0": 0.0,
-              "50.0": 0.7838
+              "50.0": 0.4527
             },
             "per_subject_f1": {
-              "sbj_19": 0.4701,
-              "sbj_20": 0.5998,
-              "sbj_21": 0.6661,
-              "sbj_22": 0.6862,
-              "sbj_23": 0.6404
+              "sbj_20": 0.5678,
+              "sbj_21": 0.6536,
+              "sbj_22": 0.6687,
+              "sbj_23": 0.6187
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.6152,
-            "macro_f1_std": 0.0011,
-            "accuracy_mean": 0.6119,
-            "avg_hz": 40.54,
-            "sensor_budget_pct": 81.1
+            "macro_f1_mean": 0.6263,
+            "macro_f1_std": 0.0022,
+            "accuracy_mean": 0.6128,
+            "avg_hz": 26.09,
+            "sensor_budget_pct": 52.2
           },
           "bootstrap_vs_random": {
             "mean_diff": 0.0038,
-            "ci95_low": -0.001,
-            "ci95_high": 0.0084
+            "ci95_low": -0.0022,
+            "ci95_high": 0.0093
+          }
+        },
+        {
+          "config": {
+            "tau_up": 0.25,
+            "tau_down": 0.25
+          },
+          "val_avg_hz": 40.1,
+          "val_macro_f1": 0.6119,
+          "test": {
+            "macro_f1": 0.6443,
+            "accuracy": 0.6374,
+            "avg_hz": 38.15,
+            "sensor_budget_pct": 76.3,
+            "overconf_err_ge80": 0.046,
+            "transition_high_rate_pct": 81.2,
+            "transition_acc": 0.4815,
+            "switches_per_min": 11.69,
+            "rate_distribution": {
+              "6.25": 0.2709,
+              "12.5": 0.0,
+              "25.0": 0.0,
+              "50.0": 0.7291
+            },
+            "per_subject_f1": {
+              "sbj_20": 0.5815,
+              "sbj_21": 0.6606,
+              "sbj_22": 0.6719,
+              "sbj_23": 0.6348
+            }
+          },
+          "random_matched": {
+            "macro_f1_mean": 0.6415,
+            "macro_f1_std": 0.0019,
+            "accuracy_mean": 0.6307,
+            "avg_hz": 38.17,
+            "sensor_budget_pct": 76.3
+          },
+          "bootstrap_vs_random": {
+            "mean_diff": 0.0025,
+            "ci95_low": -0.002,
+            "ci95_high": 0.0067
           }
         }
       ],
       "guarded_uq_only": [
         {
           "config": {
-            "tau_ent_up": 0.5,
+            "tau_ent_up": 0.6,
             "tau_ent_down": 0.5,
-            "tau_mi_up": 0.1583,
+            "tau_mi_up": 0.1252,
             "hold_steps": 2,
             "allowed_rates": [
               6.25,
@@ -886,317 +867,315 @@
               25.0
             ]
           },
-          "val_avg_hz": 17.99,
-          "val_macro_f1": 0.6133,
+          "val_avg_hz": 17.97,
+          "val_macro_f1": 0.6207,
           "test": {
-            "macro_f1": 0.6207,
-            "accuracy": 0.6177,
-            "avg_hz": 18.89,
-            "sensor_budget_pct": 37.8,
-            "overconf_err_ge80": 0.0393,
-            "transition_high_rate_pct": 71.8,
-            "transition_acc": 0.4741,
-            "switches_per_min": 11.14,
+            "macro_f1": 0.6505,
+            "accuracy": 0.6404,
+            "avg_hz": 18.39,
+            "sensor_budget_pct": 36.8,
+            "overconf_err_ge80": 0.0289,
+            "transition_high_rate_pct": 68.4,
+            "transition_acc": 0.4729,
+            "switches_per_min": 10.23,
             "rate_distribution": {
-              "6.25": 0.244,
-              "12.5": 0.1231,
-              "25.0": 0.6329,
+              "6.25": 0.2688,
+              "12.5": 0.1257,
+              "25.0": 0.6055,
               "50.0": 0.0
             },
             "per_subject_f1": {
-              "sbj_19": 0.4735,
-              "sbj_20": 0.6035,
-              "sbj_21": 0.6689,
-              "sbj_22": 0.6913,
-              "sbj_23": 0.6407
+              "sbj_20": 0.5845,
+              "sbj_21": 0.6687,
+              "sbj_22": 0.6801,
+              "sbj_23": 0.6412
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.6104,
-            "macro_f1_std": 0.0011,
-            "accuracy_mean": 0.6055,
-            "avg_hz": 18.9,
-            "sensor_budget_pct": 37.8
+            "macro_f1_mean": 0.6392,
+            "macro_f1_std": 0.0019,
+            "accuracy_mean": 0.627,
+            "avg_hz": 18.4,
+            "sensor_budget_pct": 36.8
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0108,
-            "ci95_low": 0.007,
-            "ci95_high": 0.0148
+            "mean_diff": 0.0098,
+            "ci95_low": 0.0046,
+            "ci95_high": 0.014
           }
         },
         {
           "config": {
-            "tau_ent_up": 0.7,
+            "tau_ent_up": 0.6,
             "tau_ent_down": 0.5,
-            "tau_mi_up": 0.1117,
-            "hold_steps": 6,
+            "tau_mi_up": 0.1252,
+            "hold_steps": 4,
             "allowed_rates": [
               6.25,
               12.5,
               25.0
             ]
           },
-          "val_avg_hz": 21.89,
-          "val_macro_f1": 0.6169,
+          "val_avg_hz": 20.11,
+          "val_macro_f1": 0.6247,
           "test": {
-            "macro_f1": 0.623,
-            "accuracy": 0.6207,
-            "avg_hz": 22.33,
-            "sensor_budget_pct": 44.7,
-            "overconf_err_ge80": 0.0421,
-            "transition_high_rate_pct": 84.7,
-            "transition_acc": 0.4784,
-            "switches_per_min": 2.49,
+            "macro_f1": 0.6538,
+            "accuracy": 0.6438,
+            "avg_hz": 20.47,
+            "sensor_budget_pct": 40.9,
+            "overconf_err_ge80": 0.0301,
+            "transition_high_rate_pct": 77.2,
+            "transition_acc": 0.4786,
+            "switches_per_min": 4.67,
             "rate_distribution": {
-              "6.25": 0.0916,
-              "12.5": 0.0765,
-              "25.0": 0.8319,
+              "6.25": 0.1703,
+              "12.5": 0.1069,
+              "25.0": 0.7227,
               "50.0": 0.0
             },
             "per_subject_f1": {
-              "sbj_19": 0.4773,
-              "sbj_20": 0.6068,
-              "sbj_21": 0.6691,
-              "sbj_22": 0.6918,
-              "sbj_23": 0.6414
+              "sbj_20": 0.5885,
+              "sbj_21": 0.6669,
+              "sbj_22": 0.6863,
+              "sbj_23": 0.6433
             }
           },
           "random_matched": {
-            "macro_f1_mean": 0.6179,
-            "macro_f1_std": 0.0008,
-            "accuracy_mean": 0.6147,
-            "avg_hz": 22.33,
-            "sensor_budget_pct": 44.7
+            "macro_f1_mean": 0.6445,
+            "macro_f1_std": 0.0015,
+            "accuracy_mean": 0.6331,
+            "avg_hz": 20.48,
+            "sensor_budget_pct": 41.0
           },
           "bootstrap_vs_random": {
-            "mean_diff": 0.0054,
-            "ci95_low": 0.0029,
-            "ci95_high": 0.0082
+            "mean_diff": 0.0091,
+            "ci95_low": 0.0049,
+            "ci95_high": 0.0126
           }
         }
       ],
       "guarded_rate_aware": {
         "val_sensitive_classes": [
+          "null",
+          "jogging",
           "jogging (rotating arms)",
-          "burpees",
-          "lunges (complex)"
+          "burpees"
         ],
         "config": {
-          "tau_ent_up": 0.55,
+          "tau_ent_up": 0.65,
           "tau_ent_down": 0.55,
-          "tau_mi_up": 0.1583,
-          "hold_steps": 2,
+          "tau_mi_up": 0.1475,
+          "hold_steps": 4,
           "allowed_rates": [
             6.25,
             12.5,
             25.0
           ]
         },
-        "val_avg_hz": 17.61,
-        "val_macro_f1": 0.6143,
+        "val_avg_hz": 20.52,
+        "val_macro_f1": 0.6269,
         "test": {
-          "macro_f1": 0.6209,
-          "accuracy": 0.6168,
-          "avg_hz": 18.53,
-          "sensor_budget_pct": 37.1,
-          "overconf_err_ge80": 0.0397,
-          "transition_high_rate_pct": 68.8,
-          "transition_acc": 0.4698,
-          "switches_per_min": 10.87,
+          "macro_f1": 0.6535,
+          "accuracy": 0.6435,
+          "avg_hz": 21.14,
+          "sensor_budget_pct": 42.3,
+          "overconf_err_ge80": 0.033,
+          "transition_high_rate_pct": 80.1,
+          "transition_acc": 0.4786,
+          "switches_per_min": 3.64,
           "rate_distribution": {
-            "6.25": 0.2654,
-            "12.5": 0.1199,
-            "25.0": 0.6147,
+            "6.25": 0.1523,
+            "12.5": 0.0806,
+            "25.0": 0.7671,
             "50.0": 0.0
           },
           "per_subject_f1": {
-            "sbj_19": 0.4729,
-            "sbj_20": 0.6044,
-            "sbj_21": 0.6701,
-            "sbj_22": 0.6904,
+            "sbj_20": 0.5884,
+            "sbj_21": 0.6669,
+            "sbj_22": 0.6875,
             "sbj_23": 0.6424
           }
         },
         "random_matched": {
-          "macro_f1_mean": 0.6096,
-          "macro_f1_std": 0.0011,
-          "accuracy_mean": 0.6045,
-          "avg_hz": 18.54,
-          "sensor_budget_pct": 37.1
+          "macro_f1_mean": 0.6457,
+          "macro_f1_std": 0.0016,
+          "accuracy_mean": 0.6347,
+          "avg_hz": 21.13,
+          "sensor_budget_pct": 42.3
         },
         "bootstrap_vs_random": {
-          "mean_diff": 0.0119,
-          "ci95_low": 0.0074,
-          "ci95_high": 0.0159
+          "mean_diff": 0.0076,
+          "ci95_low": 0.004,
+          "ci95_high": 0.0111
         },
         "bootstrap_vs_fixed_12_5": {
-          "mean_diff": 0.0089,
-          "ci95_low": 0.0044,
-          "ci95_high": 0.0137
+          "mean_diff": 0.0095,
+          "ci95_low": 0.005,
+          "ci95_high": 0.0142
         },
         "bootstrap_vs_fixed_6_25": {
-          "mean_diff": 0.0428,
-          "ci95_low": 0.0311,
-          "ci95_high": 0.056
+          "mean_diff": 0.0521,
+          "ci95_low": 0.0399,
+          "ci95_high": 0.0658
         }
       },
       "h1_per_class": {
         "per_class": {
           "null": {
-            "50.0": 0.6225,
-            "25.0": 0.6162,
-            "12.5": 0.5962,
-            "6.25": 0.5388,
-            "drop_50_to_6_25": 0.0837
+            "50.0": 0.6068,
+            "25.0": 0.6024,
+            "12.5": 0.5717,
+            "6.25": 0.5119,
+            "drop_50_to_6_25": 0.0949
           },
           "jogging": {
-            "50.0": 0.7897,
-            "25.0": 0.7923,
-            "12.5": 0.7856,
-            "6.25": 0.7771,
-            "drop_50_to_6_25": 0.0126
+            "50.0": 0.8642,
+            "25.0": 0.8645,
+            "12.5": 0.8717,
+            "6.25": 0.8561,
+            "drop_50_to_6_25": 0.0081
           },
           "jogging (rotating arms)": {
-            "50.0": 0.7469,
-            "25.0": 0.7389,
-            "12.5": 0.7001,
-            "6.25": 0.5597,
-            "drop_50_to_6_25": 0.1871
+            "50.0": 0.7969,
+            "25.0": 0.7889,
+            "12.5": 0.7656,
+            "6.25": 0.5581,
+            "drop_50_to_6_25": 0.2388
           },
           "jogging (skipping)": {
-            "50.0": 0.7729,
-            "25.0": 0.7755,
-            "12.5": 0.7706,
-            "6.25": 0.7497,
-            "drop_50_to_6_25": 0.0232
+            "50.0": 0.8124,
+            "25.0": 0.8166,
+            "12.5": 0.8072,
+            "6.25": 0.7914,
+            "drop_50_to_6_25": 0.021
           },
           "jogging (sidesteps)": {
-            "50.0": 0.8204,
-            "25.0": 0.8138,
-            "12.5": 0.7991,
-            "6.25": 0.7517,
-            "drop_50_to_6_25": 0.0687
+            "50.0": 0.8088,
+            "25.0": 0.8055,
+            "12.5": 0.795,
+            "6.25": 0.755,
+            "drop_50_to_6_25": 0.0538
           },
           "jogging (butt-kicks)": {
-            "50.0": 0.6428,
-            "25.0": 0.633,
-            "12.5": 0.597,
-            "6.25": 0.5317,
-            "drop_50_to_6_25": 0.111
+            "50.0": 0.7247,
+            "25.0": 0.7296,
+            "12.5": 0.7244,
+            "6.25": 0.6606,
+            "drop_50_to_6_25": 0.0641
           },
           "stretching (triceps)": {
-            "50.0": 0.7128,
-            "25.0": 0.7143,
-            "12.5": 0.7156,
-            "6.25": 0.7173,
-            "drop_50_to_6_25": -0.0045
+            "50.0": 0.8005,
+            "25.0": 0.8051,
+            "12.5": 0.8056,
+            "6.25": 0.7849,
+            "drop_50_to_6_25": 0.0156
           },
           "stretching (lunging)": {
-            "50.0": 0.4179,
-            "25.0": 0.415,
-            "12.5": 0.4071,
-            "6.25": 0.3898,
-            "drop_50_to_6_25": 0.0281
+            "50.0": 0.4896,
+            "25.0": 0.4818,
+            "12.5": 0.4732,
+            "6.25": 0.4548,
+            "drop_50_to_6_25": 0.0348
           },
           "stretching (shoulders)": {
-            "50.0": 0.3268,
-            "25.0": 0.3264,
-            "12.5": 0.329,
-            "6.25": 0.3392,
-            "drop_50_to_6_25": -0.0124
+            "50.0": 0.2927,
+            "25.0": 0.2869,
+            "12.5": 0.2972,
+            "6.25": 0.3027,
+            "drop_50_to_6_25": -0.01
           },
           "stretching (hamstrings)": {
-            "50.0": 0.6673,
-            "25.0": 0.666,
-            "12.5": 0.6467,
-            "6.25": 0.6311,
-            "drop_50_to_6_25": 0.0362
+            "50.0": 0.6576,
+            "25.0": 0.651,
+            "12.5": 0.6395,
+            "6.25": 0.6095,
+            "drop_50_to_6_25": 0.0481
           },
           "stretching (lumbar rotation)": {
-            "50.0": 0.5958,
-            "25.0": 0.5953,
-            "12.5": 0.5842,
-            "6.25": 0.5604,
-            "drop_50_to_6_25": 0.0355
+            "50.0": 0.7111,
+            "25.0": 0.708,
+            "12.5": 0.7018,
+            "6.25": 0.6909,
+            "drop_50_to_6_25": 0.0202
           },
           "push-ups": {
-            "50.0": 0.6152,
-            "25.0": 0.6085,
-            "12.5": 0.5983,
-            "6.25": 0.5771,
-            "drop_50_to_6_25": 0.0382
+            "50.0": 0.6509,
+            "25.0": 0.6401,
+            "12.5": 0.6152,
+            "6.25": 0.5781,
+            "drop_50_to_6_25": 0.0728
           },
           "push-ups (complex)": {
-            "50.0": 0.5723,
-            "25.0": 0.5741,
-            "12.5": 0.5596,
-            "6.25": 0.5368,
-            "drop_50_to_6_25": 0.0355
+            "50.0": 0.6163,
+            "25.0": 0.6109,
+            "12.5": 0.6044,
+            "6.25": 0.5518,
+            "drop_50_to_6_25": 0.0645
           },
           "sit-ups": {
-            "50.0": 0.5414,
-            "25.0": 0.5405,
-            "12.5": 0.5392,
-            "6.25": 0.529,
-            "drop_50_to_6_25": 0.0124
+            "50.0": 0.5662,
+            "25.0": 0.5718,
+            "12.5": 0.5737,
+            "6.25": 0.5637,
+            "drop_50_to_6_25": 0.0026
           },
           "sit-ups (complex)": {
-            "50.0": 0.5504,
-            "25.0": 0.5376,
-            "12.5": 0.5259,
-            "6.25": 0.4981,
-            "drop_50_to_6_25": 0.0524
+            "50.0": 0.5083,
+            "25.0": 0.5185,
+            "12.5": 0.5019,
+            "6.25": 0.4743,
+            "drop_50_to_6_25": 0.0341
           },
           "burpees": {
-            "50.0": 0.672,
-            "25.0": 0.6783,
-            "12.5": 0.6938,
-            "6.25": 0.6615,
-            "drop_50_to_6_25": 0.0105
+            "50.0": 0.6687,
+            "25.0": 0.6636,
+            "12.5": 0.6645,
+            "6.25": 0.6373,
+            "drop_50_to_6_25": 0.0314
           },
           "lunges": {
-            "50.0": 0.4801,
-            "25.0": 0.4795,
-            "12.5": 0.4679,
-            "6.25": 0.3835,
-            "drop_50_to_6_25": 0.0966
+            "50.0": 0.548,
+            "25.0": 0.5521,
+            "12.5": 0.5194,
+            "6.25": 0.418,
+            "drop_50_to_6_25": 0.1299
           },
           "lunges (complex)": {
-            "50.0": 0.7056,
-            "25.0": 0.6986,
-            "12.5": 0.6981,
-            "6.25": 0.6709,
-            "drop_50_to_6_25": 0.0347
+            "50.0": 0.6967,
+            "25.0": 0.6976,
+            "12.5": 0.6793,
+            "6.25": 0.6314,
+            "drop_50_to_6_25": 0.0653
           },
           "bench-dips": {
-            "50.0": 0.6318,
-            "25.0": 0.6309,
-            "12.5": 0.6153,
-            "6.25": 0.581,
-            "drop_50_to_6_25": 0.0509
+            "50.0": 0.645,
+            "25.0": 0.6368,
+            "12.5": 0.6204,
+            "6.25": 0.587,
+            "drop_50_to_6_25": 0.058
           }
         },
         "groups": {
           "fast_cardio": {
-            "50.0": 0.7408,
-            "25.0": 0.7386,
-            "12.5": 0.7244,
-            "6.25": 0.6719,
-            "drop_50_to_6_25": 0.0689
+            "50.0": 0.7793,
+            "25.0": 0.7781,
+            "12.5": 0.7714,
+            "6.25": 0.7098,
+            "drop_50_to_6_25": 0.0695
           },
           "strength_medium": {
-            "50.0": 0.5853,
-            "25.0": 0.5814,
-            "12.5": 0.572,
-            "6.25": 0.5395,
-            "drop_50_to_6_25": 0.0458
+            "50.0": 0.6045,
+            "25.0": 0.604,
+            "12.5": 0.5878,
+            "6.25": 0.5435,
+            "drop_50_to_6_25": 0.061
           },
           "slow_static": {
-            "50.0": 0.5572,
-            "25.0": 0.5555,
-            "12.5": 0.5465,
-            "6.25": 0.5294,
-            "drop_50_to_6_25": 0.0278
+            "50.0": 0.593,
+            "25.0": 0.5892,
+            "12.5": 0.5815,
+            "6.25": 0.5591,
+            "drop_50_to_6_25": 0.0339
           }
         }
       }

@@ -15,16 +15,21 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
-from scipy.signal import butter, filtfilt
+from scipy.signal import butter, sosfilt, sosfilt_zi
 
 # Official Uni Siegen server directory for 50 Hz inertial CSVs
 BASE_URL = "https://ubi29.informatik.uni-siegen.de/wear_dataset/raw/inertial/50hz"
-ALL_SUBJECTS = list(range(24))  # sbj_0.csv .. sbj_23.csv
+ALL_SUBJECTS = list(range(24))  # sbj_0.csv .. sbj_23.csv (24 recordings from 22 unique participants)
 
-# Fixed subject-disjoint splits (zero person leakage across train / val / test)
-TRAIN_SUBJECTS = list(range(0, 16))   # 16 subjects
-VAL_SUBJECTS = list(range(16, 19))    # 3 subjects
-TEST_SUBJECTS = list(range(19, 24))   # 5 unseen subjects
+# Per Bock et al. (IMWUT 2024, Table 3): sbj_18 and sbj_19 are summer re-recordings
+# of training participants sbj_0 and sbj_14 respectively. Excluding them from val/test
+# enforces a strictly participant-disjoint split across all 22 unique participants.
+REPEATED_SESSIONS: Dict[int, int] = {18: 0, 19: 14}
+
+# Fixed participant-disjoint splits (zero person leakage across train / val / test)
+TRAIN_SUBJECTS = list(range(0, 15))   # 15 unique participants (sbj_0 .. sbj_14)
+VAL_SUBJECTS = [15, 16, 17]           # 3 unique participants (sbj_15 .. sbj_17)
+TEST_SUBJECTS = [20, 21, 22, 23]      # 4 official unseen test participants (sbj_20 .. sbj_23)
 
 # Exact 19 classes in WEAR (0 = null/idle, 1..18 = outdoor workout activities)
 CLASS_NAMES: List[str] = [
@@ -127,11 +132,12 @@ def load_subject_right_wrist(sbj_id: int, data_dir: Path = DATA_DIR) -> Tuple[np
 
 
 def downsample_honest(xyz: np.ndarray, target_hz: float, orig_hz: float = ORIG_HZ) -> np.ndarray:
-    """Simulate a lower smartwatch sampling rate honestly without inventing high frequencies.
+    """Simulate a lower smartwatch sampling rate using a strictly causal anti-aliasing filter.
 
     Steps when target_hz < orig_hz:
-      1. Apply a 4th-order Butterworth low-pass anti-aliasing filter at 0.45 * target_hz
-         (mimicking a MEMS accelerometer's built-in ODR filter).
+      1. Apply a strictly causal 4th-order Butterworth IIR low-pass filter (sosfilt with
+         steady-state initial condition) at 0.45 * target_hz — uses only past samples,
+         matching a real MEMS accelerometer's built-in ODR filter without future lookahead.
       2. Decimate by stride = round(orig_hz / target_hz) (keep every 2nd, 4th, or 8th sample).
       3. Linearly interpolate back onto the 50 Hz index grid so our fixed-length model
          accepts the exact same (3, 100) shape across all sampling rates.
@@ -143,14 +149,16 @@ def downsample_honest(xyz: np.ndarray, target_hz: float, orig_hz: float = ORIG_H
     n = len(xyz)
     nyq = 0.5 * orig_hz
     cutoff = (0.45 * target_hz) / nyq
-    b, a = butter(N=4, Wn=cutoff, btype="low")
+    sos = butter(N=4, Wn=cutoff, btype="low", output="sos")
+    zi_unit = sosfilt_zi(sos)
 
     out = np.empty_like(xyz, dtype=np.float32)
     full_idx = np.arange(n, dtype=np.float64)
     sub_idx = np.arange(0, n, stride, dtype=np.float64)
 
     for ch in range(3):
-        filtered = filtfilt(b, a, xyz[:, ch].astype(np.float64))
+        sig = xyz[:, ch].astype(np.float64)
+        filtered, _ = sosfilt(sos, sig, zi=zi_unit * sig[0])
         decimated = filtered[::stride]
         out[:, ch] = np.interp(full_idx, sub_idx, decimated).astype(np.float32)
     return out

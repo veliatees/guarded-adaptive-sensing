@@ -1,6 +1,8 @@
 """Part 2B: Train SmartwatchConvLSTM on WEAR right-wrist data and audit 4-rate calibration.
 
-Trains two compact models on identical subject-disjoint splits (16 train / 3 val / 5 test):
+Trains two compact models on strictly participant-disjoint splits across all 22 unique WEAR
+participants (15 train: sbj_0..14 / 3 val: sbj_15..17 / 4 unseen test: sbj_20..23; repeated
+sessions sbj_18=sbj_0 and sbj_19=sbj_14 excluded per Bock et al., IMWUT 2024, Table 3):
   1. `high_rate_only`: trained strictly on 50 Hz windows (standard baseline).
   2. `multi_rate`:     trained with balanced 25% / 25% / 25% / 25% sampling across
                        (50, 25, 12.5, 6.25 Hz) so no sampling rate dominates training.
@@ -356,7 +358,7 @@ def main() -> None:
         json.dump(summary, f, indent=2)
     np.savez_compressed(RESULTS_DIR / "val_test_cache.npz", **cache_arrays)
 
-    print("\n================ LOCKED TEST SUMMARY (5 UNSEEN SUBJECTS) ================")
+    print("\n================ LOCKED TEST SUMMARY (4 UNSEEN PARTICIPANTS: sbj_20..23) ================")
     for mode in ("high_rate_only", "multi_rate"):
         print(f"\nModel: {mode}")
         print(f"{'Rate':>8} | {'F1':>6} | {'Acc':>6} | {'ECE_raw':>7} | {'ECE_cal':>7} | {'OverConfErr':>11} | {'ErrAUROC':>8} | {'Temp':>5}")

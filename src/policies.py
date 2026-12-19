@@ -1,13 +1,13 @@
-"""Part 3: Strictly causal online adaptive-sensing policies on WEAR (zero leakage).
+"""Part 3: Offline adaptive-sensing policy simulator on WEAR (zero participant leakage).
 
-Simulates a smartwatch operating second-by-second on continuous unseen workout streams
-(one subject at a time, never crossing subject boundaries):
-  - At second t, the watch ONLY observes the window recorded at its active rate r_t.
-  - It outputs prediction y_hat_t and chooses next second's rate r_{t+1} (no lookahead).
+Simulates a smartwatch controller operating second-by-second on continuous unseen workout
+streams (one participant at a time, never crossing participant boundaries):
+  - At second t, the controller observes ONLY the window captured at its active rate r_t.
+  - It outputs prediction y_hat_t and chooses next second's rate r_{t+1} (causal control).
 
-All thresholds, temperatures, and high-frequency-sensitive class sets are chosen
-strictly on validation subjects (sbj_16..18), then frozen and evaluated ONCE on the
-locked test subjects (sbj_19..23).
+All thresholds, temperatures, and high-frequency-sensitive class sets are chosen strictly
+on validation participants (sbj_15..17), then frozen and evaluated ONCE on the four official
+unseen WEAR test participants (sbj_20..23; repeated sessions sbj_18 and sbj_19 excluded).
 
 Policies compared (for both `high_rate_only` and `multi_rate` models):
   1. Fixed sampling rates (50.0, 25.0, 12.5, 6.25 Hz)
@@ -661,30 +661,33 @@ def main() -> None:
         res = sweep_and_select_on_val(val_data, test_data, mode)
         ra_trace = res.pop("_ra_trace")
 
-        # Save unseen subject 19 live trace for Part 4 timeline figure
+        # Save unseen test subject live traces (sbj_20..23) for Part 4 timeline figure
         if ra_trace is not None:
             tp, tc, tr = ra_trace
-            sbj19_mask = test_data["subject_id"] == 19  # type: ignore[index]
-            saved_timelines[f"{mode}_sbj19_y"] = test_data["y"][sbj19_mask]  # type: ignore[index]
-            saved_timelines[f"{mode}_sbj19_pred"] = tp[sbj19_mask]
-            saved_timelines[f"{mode}_sbj19_conf"] = tc[sbj19_mask]
-            saved_timelines[f"{mode}_sbj19_rate"] = tr[sbj19_mask]
-            saved_timelines[f"{mode}_sbj19_ent_cal_active"] = np.array([
-                test_data["ent_cal"][float(r)][idx]  # type: ignore[index]
-                for idx, r in zip(np.where(sbj19_mask)[0], tr[sbj19_mask])
-            ], dtype=np.float32)
+            for sid_plot in (20, 21, 22, 23):
+                m_s = test_data["subject_id"] == sid_plot  # type: ignore[index]
+                if not np.any(m_s):
+                    continue
+                saved_timelines[f"{mode}_sbj{sid_plot}_y"] = test_data["y"][m_s]  # type: ignore[index]
+                saved_timelines[f"{mode}_sbj{sid_plot}_pred"] = tp[m_s]
+                saved_timelines[f"{mode}_sbj{sid_plot}_conf"] = tc[m_s]
+                saved_timelines[f"{mode}_sbj{sid_plot}_rate"] = tr[m_s]
+                saved_timelines[f"{mode}_sbj{sid_plot}_ent_cal_active"] = np.array([
+                    test_data["ent_cal"][float(r)][idx]  # type: ignore[index]
+                    for idx, r in zip(np.where(m_s)[0], tr[m_s])
+                ], dtype=np.float32)
 
         out["models"][mode] = res  # type: ignore[index]
 
     with open(RESULTS_DIR / "policy_metrics.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     if saved_timelines:
-        np.savez_compressed(RESULTS_DIR / "sbj19_timelines.npz", **saved_timelines)
+        np.savez_compressed(RESULTS_DIR / "unseen_timelines.npz", **saved_timelines)
 
     # Concise terminal summary
     for mode in ("high_rate_only", "multi_rate"):
         m = out["models"][mode]  # type: ignore[index]
-        print(f"\n================ {mode.upper()} (LOCKED TEST: sbj_19..23) ================")
+        print(f"\n================ {mode.upper()} (LOCKED TEST: 4 UNSEEN PARTICIPANTS sbj_20..23) ================")
         print("H1 Group F1 (50 Hz -> 6.25 Hz):")
         for gname, gvals in m["h1_per_class"]["groups"].items():
             print(f"  {gname:16s}: 50Hz={gvals['50.0']:.4f} | 25Hz={gvals['25.0']:.4f} | 12.5Hz={gvals['12.5']:.4f} | 6.25Hz={gvals['6.25']:.4f} (drop={gvals['drop_50_to_6_25']:+.4f})")
