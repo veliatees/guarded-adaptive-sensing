@@ -8,7 +8,7 @@ Running a smartwatch accelerometer continuously at 50 Hz drains battery during c
 
 This repository focuses on the closed-loop controller side: **how reliably can a classifier decide its own next sampling rate online without an oracle, especially when confidence becomes miscalibrated at low frequencies?**
 
-Three hypotheses are tested on a strictly participant-disjoint split across all 22 unique WEAR participants ([docs/plan.md](docs/plan.md)):
+Three hypotheses are tested on a strictly participant-disjoint split across all 22 unique WEAR participants:
 
 1. **H1 (Rate Degradation):** Macro-F1 drops from 50 Hz to 6.25 Hz, with fast cardio exercises (jogging variants, burpees) degrading much more sharply than slow/static classes (`null`, stretching).
 2. **H2 (Low-Rate Overconfidence):** At 6.25 Hz, raw softmax calibration error increases sharply, breaking naive uncalibrated entropy switching.
@@ -75,6 +75,14 @@ During hamstring stretching (`490s–547s`) and lumbar rotation (`670s–755s`),
 ### 4. Interactive 3D Workout Replay & Failure Explorer (`demo/index.html`)
 
 Open [`demo/index.html`](demo/index.html) locally in any browser (single self-contained file, no server needed) to inspect strictly unseen test participants (`sbj_22` and `sbj_20`) with full native 50 Hz raw right-wrist data and causally filtered samples alongside the multi-rate controller. Two side-by-side figures visualize the WEAR majority label (left) and live model prediction (right, green on match and red on mismatch), paired with the exact 2-second input window, calibrated entropy, top-3 probabilities, and clickable mismatch jumping. Note: the replay displays the guarded rate-aware controller (`21.1 Hz` mean rate / `0.6535` Macro-F1 across all four unseen participants), while the `20.5 Hz` / `0.6538` Macro-F1 headline result above uses the low-switch uncertainty-only controller.
+
+**Match (`sbj_22`, `jogging` at `25 Hz`):** Rhythmic right-wrist acceleration, low calibrated entropy (`0.04`), and `98%` confidence matching the ground-truth activity.
+
+![3D replay match example: jogging at 25 Hz](results/demo_match.png)
+
+**Mismatch (`sbj_22`, `stretching (lunging)` predicted as `null`):** Static leg stretch with minimal wrist motion (`59% null` vs. `13% stretching (lunging)`), illustrating a single-wrist observability blind spot.
+
+![3D replay mismatch example: lunging stretch predicted as null](results/demo_mismatch.png)
 
 ### 5. Exploratory Compute Footprint & Component Ablation
 
@@ -145,7 +153,6 @@ PYTHONPATH=src python3 src/ablation_and_latency.py
 
 ```text
 guarded-adaptive-sensing/
-├── docs/plan.md              # Participant-disjoint 22-subject split & hypotheses
 ├── demo/
 │   └── index.html            # Single-file 3D replay & failure explorer (unseen sbj_22 & sbj_20)
 ├── src/
@@ -160,6 +167,7 @@ guarded-adaptive-sensing/
 │   ├── rate_metrics.json     # Locked test rate degradation & calibration metrics
 │   ├── policy_metrics.json   # Locked test policy Pareto curves & bootstrap CIs
 │   ├── ablation_and_latency.json # Exploratory compute footprint & component ablation outputs
-│   └── fig1..fig3_*.png      # Figures embedded above
+│   ├── fig1..fig3_*.png      # Figures embedded above
+│   └── demo_match/mismatch.png # Browser replay match & mismatch screenshots
 └── requirements.txt
 ```
